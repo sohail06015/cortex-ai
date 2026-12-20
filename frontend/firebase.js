@@ -6,8 +6,16 @@ import {
 } from "firebase/auth";
 
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseApiKey = import.meta.env.VITE_FIREBASE_API_KEY;
+
+if (!firebaseApiKey) {
+  throw new Error(
+    "Missing VITE_FIREBASE_API_KEY. Add it to frontend/.env or your deployment environment.",
+  );
+}
+
 const firebaseConfig = {
-  apiKey: "AIzaSyBxM4VEqJbOglZ_FC0e12NyIIEWHf18zdU",
+  apiKey: firebaseApiKey,
   authDomain: "cortex-ai-d214e.firebaseapp.com",
   projectId: "cortex-ai-d214e",
   storageBucket: "cortex-ai-d214e.firebasestorage.app",
