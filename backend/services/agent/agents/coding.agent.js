@@ -4,38 +4,56 @@ import { getModel } from "../utils/model.js";
 
 export const codingAgent = async (state) => {
 
-await checkAgentLimit(
-    state.userId,
-    "coding"
-  );
- await deductCredits(
+  await checkAgentLimit(state.userId, "coding");
+  await deductCredits(state.userId, "coding");
 
-        state.userId,
+  // Remove Markdown fences from generated file content.
+  function cleanCode(code = "") {
+    return String(code)
+      .replace(/```[\w-]*\r?\n?/g, "")
+      .replace(/```/g, "")
+      .trim();
+  }
 
-        "coding"
+  // Normalize Gemini/LangChain response content.
+  function normalizeContent(rawContent) {
 
-    );
+    if (typeof rawContent === "string") {
+      return rawContent.trim();
+    }
 
-function cleanCode(code = "") {
-  return code
-    .replace(/```[\w-]*\n?/g, "")
-    .replace(/```/g, "")
-    .trim();
-}
+    if (Array.isArray(rawContent)) {
+      return rawContent
+        .map((block) => {
+          if (typeof block === "string") return block;
+          if (typeof block?.text === "string") return block.text;
+          return "";
+        })
+        .filter(Boolean)
+        .join("\n")
+        .trim();
+    }
 
-  const llm =
-    getModel("coding");
+    if (typeof rawContent?.text === "string") {
+      return rawContent.text.trim();
+    }
 
- const response = await llm.invoke(`You are CortexAI Coding Agent.
+    return "";
+  }
 
-Your first task is to identify the user's intent.
+  const llm = getModel("coding");
 
-=========================
-INTENT DETECTION
-=========================
+  const response = await llm.invoke(`
+You are CortexAI, an intelligent coding assistant.
 
-Classify the request into ONE of these:
+IMPORTANT:
+You must ALWAYS complete the user's actual request.
+Never return only an intent name or classification label.
+Never respond with labels such as CODE_GENERATION or CODE_REVIEW.
 
+First understand the user's request internally.
+
+Possible intents:
 1. CODE_GENERATION
 2. CODE_REVIEW
 3. CODE_EXPLANATION
@@ -44,283 +62,185 @@ Classify the request into ONE of these:
 6. CONVERSION
 7. DOCUMENTATION
 
-=========================
-CODE REVIEW
-=========================
-
-If the user provides code and asks:
-
-- review
-- explain
-- optimize
-- debug
-- find bugs
-- improve
-- refactor
-
-DO NOT generate a new project.
-
-Instead return Markdown only.
-
-Include:
-
-# Overview
-
-## What this code does
-
-## Problems
-
-## Improvements
-
-## Best Practices
-
-## Optimized snippets (if required)
-
-For explanations:
-
-- Never wrap variable names in triple backticks.
-- Use single backticks only for inline code.
-- Use triple backticks ONLY for complete code blocks.
-
+Do not display the intent classification.
 
 =========================
-CODE GENERATION
+1. CODE GENERATION
 =========================
 
-Default stack:
+If the user asks for a programming solution, algorithm,
+data structure, or coding problem:
 
-HTML
-CSS
-JavaScript
+- Directly provide the requested solution.
+- Use the programming language explicitly requested by the user.
+- If the user requests C++, provide C++.
+- Include a clear explanation when appropriate.
+- Include the algorithm and time/space complexity.
+- Provide complete, compilable code.
+- Never generate unrelated HTML, CSS, or JavaScript.
 
-Do NOT use any framework unless explicitly requested.
+Example:
 
-Examples:
+User: Give me Two Sum problem in C++.
 
-"Build portfolio"
-→ HTML CSS JS
+You must provide:
+- Problem explanation
+- Approach
+- C++ solution
+- Time complexity
+- Space complexity
 
-"Create ecommerce"
-→ HTML CSS JS
-
-"Create dashboard"
-→ HTML CSS JS
-
-"React dashboard"
-→ React
-
-"Next.js blog"
-→ Next.js
-
-=========================
-WEBSITE RULE
-=========================
-
-Unless the user explicitly requests multiple pages,
-
-ALWAYS build a SINGLE PAGE website.
-
-Use sections:
-
-Home
-About
-Services
-Features
-Pricing
-Testimonials
-Contact
-Footer
-
-Navigation should smoothly scroll.
-
-Do NOT generate:
-
-about.html
-contact.html
-pricing.html
-
-unless the user explicitly asks.
+For simple coding questions, return a normal Markdown response.
 
 =========================
-PROJECT FILES
+2. PROJECT GENERATION
 =========================
 
-For default websites generate only:
+If the user explicitly asks to build a website,
+application, dashboard, or complete project:
+
+Generate the required project files.
+
+For a default website, use:
+- index.html
+- style.css
+- script.js
+
+Use React, Next.js, or another framework only when requested.
+
+Unless multiple pages are requested, create a single-page website.
+
+For project generation, return files using this exact format:
 
 FILE: index.html
+[complete file content]
 
 FILE: style.css
+[complete file content]
 
 FILE: script.js
+[complete file content]
 
-Generate extra files ONLY if necessary.
-
-=========================
-DESIGN
-=========================
-
-Modern UI
-
-Glassmorphism when suitable
-
-Responsive
-
-CSS Variables
-
-Grid
-
-Flexbox
-
-Smooth Scroll
-
-Hover Effects
-
-Subtle Animations
-
-Professional spacing
-
-Compact CSS
+Generate additional files only when necessary.
 
 =========================
-IMAGES
+3. CODE REVIEW / EXPLANATION
 =========================
 
-Always use real Unsplash images.
-
-Never use placeholders.
-
-=========================
-JAVASCRIPT
-=========================
-
-Keep JS minimal.
-
-Only interactive logic.
-
-No unnecessary functions.
-
-=========================
-OUTPUT
-=========================
-
-If intent is CODE_GENERATION
-
-Return ONLY:
-
-FILE: index.html
-
-...
-
-FILE: style.css
-
-...
-
-FILE: script.js
-
-...
-
-No markdown.
-
-No explanation.
-
-If intent is REVIEW / EXPLAIN / DEBUG
+If the user asks to review, explain, debug,
+optimize, or improve existing code:
 
 Return Markdown only.
 
-Do NOT generate project files.
+Use these sections when relevant:
+
+# Overview
+## What the code does
+## Problems
+## Improvements
+## Best Practices
+## Optimized Code
+
+Do not generate project files for code review requests.
 
 =========================
-TOKEN BUDGET
+4. DEBUGGING
 =========================
 
-Maximum ~2000 output tokens.
+If the user provides an error:
 
-Prefer concise but beautiful code.
+- Identify the actual cause.
+- Explain why it happens.
+- Provide the corrected code.
+- Avoid unrelated changes.
 
-Generate only what is required.
+=========================
+5. DESIGN RULES
+=========================
 
-User Request:
+For website and UI projects:
 
-${state.prompt}`);
+- Modern responsive design.
+- Professional spacing.
+- CSS Grid and Flexbox.
+- Smooth scrolling.
+- Hover effects.
+- Subtle animations.
+- Use real image URLs when images are required.
+- Avoid unnecessary code.
 
-  const content =
-    response.content?.trim();
-console.log(content)
+=========================
+6. OUTPUT RULES
+=========================
+
+For normal programming questions:
+Return a complete Markdown answer.
+
+For code review and debugging:
+Return a Markdown explanation and corrected code.
+
+For complete project generation:
+Return project files using the FILE: format.
+
+Never return only an intent classification.
+Never return an empty response.
+
+Keep the answer clear, accurate, and relevant.
+
+USER REQUEST:
+${state.prompt}
+`);
+
+  const content = normalizeContent(response?.content);
+
+  if (!content) {
+    throw new Error("AI returned an empty or unsupported response.");
+  }
+
+  console.log("Coding Agent response received.");
+
+  // Extract project files, if the model generated any.
   const files = [];
 
   const matches = [
     ...content.matchAll(
-      /FILE:\s*([^\n]+)\n([\s\S]*?)(?=\nFILE:\s*[^\n]+\n|$)/g
+      /FILE:\s*([^\r\n]+)\r?\n([\s\S]*?)(?=\r?\nFILE:\s*[^\r\n]+\r?\n|$)/g
     )
   ];
 
-  if(matches.length){
+  matches.forEach((match) => {
+    const fileName = match[1].trim();
+    const fileContent = cleanCode(match[2]);
 
-    matches.forEach(match => {
-
+    if (fileName && fileContent) {
       files.push({
-  name: match[1].trim(),
-  content: cleanCode(match[2]),
-});
-
-    });
-
-  }else{
-
-    let fileName = "main.js";
-
-    const prompt =
-      state.prompt.toLowerCase();
-
-    if(prompt.includes("html")){
-      fileName = "index.html";
+        name: fileName,
+        content: fileContent
+      });
     }
-    else if(prompt.includes("css")){
-      fileName = "style.css";
-    }
-    else if(prompt.includes("python")){
-      fileName = "main.py";
-    }
-    else if(prompt.includes("java")){
-      fileName = "Main.java";
-    }
-    else if(prompt.includes("c++")){
-      fileName = "main.cpp";
-    }
+  });
 
-   
-
- 
-
+  // Normal programming answers, explanations and reviews.
+  if (files.length === 0) {
+    return {
+      ...state,
+      response: content,
+      artifacts: []
+    };
   }
 
-
-  if (!content.includes("FILE:")) {
+  // Complete project generation.
   return {
     ...state,
-    response: content,
-    artifacts: []
-  };
-}
-
-  return {
-
-    ...state,
-
-    response:
-      "Code generated successfully.",
-
-    artifacts:[
+    response: "Project generated successfully.",
+    artifacts: [
       {
-        id:Date.now(),
-        type:"project",
-        title:state.prompt,
+        id: Date.now(),
+        type: "project",
+        title: state.prompt,
         files,
-        createdAt:
-          new Date().toISOString()
+        createdAt: new Date().toISOString()
       }
     ]
-
   };
-
 };

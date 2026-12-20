@@ -5,13 +5,15 @@ import {
   GithubAuthProvider,
 } from "firebase/auth";
 
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyBTQqEjV9qJWp-tkdK3YC6fNSAOIXl9ggQ",
-  authDomain: "cortex-ai-a9a67.firebaseapp.com",
-  projectId: "cortex-ai-a9a67",
-  storageBucket: "cortex-ai-a9a67.firebasestorage.app",
-  messagingSenderId: "587927169304",
-  appId: "1:587927169304:web:638a2789a5070824b3d66d",
+  apiKey: "AIzaSyBxM4VEqJbOglZ_FC0e12NyIIEWHf18zdU",
+  authDomain: "cortex-ai-d214e.firebaseapp.com",
+  projectId: "cortex-ai-d214e",
+  storageBucket: "cortex-ai-d214e.firebasestorage.app",
+  messagingSenderId: "468713351980",
+  appId: "1:468713351980:web:1da499b7f456ae4deb9a89",
+  measurementId: "G-874REG37J4"
 };
 
 const app = initializeApp(firebaseConfig);
