@@ -1,482 +1,301 @@
-\# Cortex AI 🧠
+# Cortex AI
 
+**Cortex AI** is a full-stack AI platform built using a modular, microservice-based architecture. It combines conversational AI, intelligent agent orchestration, authentication, and billing into a unified application.
 
+The platform is designed to provide a scalable foundation for building AI-powered applications while keeping backend responsibilities separated into independent services.
 
-\*\*Cortex AI\*\* is a full-stack AI platform designed around a modular, microservice-based architecture. It combines AI-powered agent orchestration with conversational chat, authentication, billing, and shared infrastructure to provide a scalable foundation for building intelligent applications.
+**Live Demo:** https://cortex-ai-frontend-njaz.onrender.com/
 
+---
 
+## Features
 
-🚀 \*\*Live Demo:\*\* https://cortex-frontend-xyeo.onrender.com
+- **AI Agent System:** Graph-based agent orchestration for handling complex AI workflows.
+- **AI Chat:** Interactive conversational interface for communicating with AI models.
+- **Authentication:** Secure user authentication and authorization using Firebase.
+- **Billing Service:** Dedicated backend service for billing-related operations.
+- **API Gateway:** Centralized entry point that routes requests to the appropriate backend services.
+- **Redis Integration:** Shared Redis infrastructure for caching and service coordination.
+- **Microservice Architecture:** Independently structured authentication, chat, agent, billing, and gateway services.
+- **Modern Frontend:** React-based interface with state management, Markdown rendering, syntax highlighting, and interactive components.
+- **Cloud Deployment:** Frontend and backend services deployed independently on Render.
 
+---
 
+## System Architecture
 
-\---
-
-
-
-\## ✨ Features
-
-
-
-\* 🤖 \*\*AI Agent System\*\* — Graph-based agent orchestration for handling complex AI workflows
-
-\* 💬 \*\*AI Chat\*\* — Interactive conversational interface with AI
-
-\* 🔐 \*\*Authentication\*\* — Secure user authentication and authorization
-
-\* 💳 \*\*Billing Service\*\* — Dedicated service for handling billing-related functionality
-
-\* 🌐 \*\*API Gateway\*\* — Centralized entry point for communication with backend services
-
-\* ⚡ \*\*Redis Integration\*\* — Shared Redis infrastructure for fast and distributed data operations
-
-\* 🐳 \*\*Dockerized Backend\*\* — Containerized services for consistent development and deployment
-
-\* 🧩 \*\*Microservice Architecture\*\* — Authentication, chat, agent, and billing functionality are independently structured
-
-\* 💻 \*\*Modern Frontend\*\* — React-based interface with state management, Markdown rendering, syntax highlighting, and interactive UI components
-
-
-
-\---
-
-
-
-\## 🏗️ Architecture
-
-
-
-Cortex AI follows a modular microservice architecture:
-
-
+Cortex AI follows a modular microservice architecture in which each service handles a specific responsibility.
 
 ```text
-
-&#x20;                        ┌──────────────────────┐
-
-&#x20;                        │      React Client    │
-
-&#x20;                        │      Frontend        │
-
-&#x20;                        └──────────┬───────────┘
-
-&#x20;                                   │
-
-&#x20;                                   ▼
-
-&#x20;                        ┌──────────────────────┐
-
-&#x20;                        │     API Gateway      │
-
-&#x20;                        └──────────┬───────────┘
-
-&#x20;                                   │
-
-&#x20;             ┌─────────────────────┼─────────────────────┐
-
-&#x20;             │                     │                     │
-
-&#x20;             ▼                     ▼                     ▼
-
-&#x20;      ┌─────────────┐       ┌─────────────┐       ┌─────────────┐
-
-&#x20;      │    Auth     │       │    Chat     │       │   Billing   │
-
-&#x20;      │   Service   │       │   Service   │       │   Service   │
-
-&#x20;      └─────────────┘       └──────┬──────┘       └─────────────┘
-
-&#x20;                                   │
-
-&#x20;                                   ▼
-
-&#x20;                           ┌───────────────┐
-
-&#x20;                           │ Agent Service │
-
-&#x20;                           │ Graph Engine  │
-
-&#x20;                           └───────┬───────┘
-
-&#x20;                                   │
-
-&#x20;                                   ▼
-
-&#x20;                           ┌───────────────┐
-
-&#x20;                           │     Redis     │
-
-&#x20;                           │ Shared Infra  │
-
-&#x20;                           └───────────────┘
-
+                   +----------------------+
+                   |     React Client     |
+                   |       Frontend       |
+                   +----------+-----------+
+                              |
+                              v
+                   +----------------------+
+                   |     API Gateway      |
+                   |       Port 8000      |
+                   +----------+-----------+
+                              |
+             +----------------+----------------+
+             |                |                |
+             v                v                v
+      +-------------+  +-------------+  +-------------+
+      | Auth Service|  | Chat Service|  |Billing Svc. |
+      | Port 8001   |  | Port 8002   |  | Port 8004   |
+      +-------------+  +------+------+  +-------------+
+                              |
+                              v
+                      +---------------+
+                      | Agent Service |
+                      |   Port 8003   |
+                      +-------+-------+
+                              |
+                              v
+                      +---------------+
+                      |     Redis     |
+                      | Shared Infra  |
+                      +---------------+
 ```
 
+### Architecture Components
 
+| Component | Responsibility |
+|---|---|
+| Frontend | Provides the user interface and handles client-side interactions. |
+| API Gateway | Routes incoming requests to the appropriate backend service. |
+| Auth Service | Handles authentication-related operations and user management. |
+| Chat Service | Manages conversational AI functionality. |
+| Agent Service | Handles graph-based AI agent workflows and execution. |
+| Billing Service | Manages billing-related functionality. |
+| Redis | Provides shared caching and data coordination infrastructure. |
+| MongoDB Atlas | Provides cloud-hosted database storage for backend services. |
 
-The architecture separates core responsibilities into independent services, making the system easier to maintain, extend, and scale.
+---
 
+## Technology Stack
 
+### Frontend
+- React.js
+- Redux Toolkit
+- React Router
+- Axios
+- Tailwind CSS
+- Framer Motion
+- React Markdown
+- Monaco Editor
+- Syntax Highlighting
 
-\---
+### Backend
+- Node.js
+- Express.js
+- JavaScript
+- REST APIs
+- Microservices Architecture
+- API Gateway
+- PM2
 
+### AI Integration
+- AI/LLM APIs
+- Graph-based Agent Orchestration
+- Agent Workflows
+- Tool-based AI Processing
 
+### Database and Infrastructure
+- MongoDB Atlas
+- Redis
+- Firebase Authentication
+- Docker
+- Docker Compose
+- Render
 
-\## 🛠️ Tech Stack
+---
 
-
-
-\### Frontend
-
-
-
-\* React
-
-\* Redux Toolkit
-
-\* React Router
-
-\* Axios
-
-\* Tailwind CSS
-
-\* Framer Motion
-
-\* React Markdown
-
-\* Monaco Editor
-
-\* Syntax Highlighting
-
-
-
-\### Backend
-
-
-
-\* Node.js
-
-\* Express.js
-
-\* Microservices
-
-\* REST APIs
-
-\* API Gateway
-
-\* Redis
-
-\* Docker
-
-\* PM2
-
-
-
-\### AI
-
-
-
-\* AI/LLM APIs
-
-\* Graph-based agent orchestration
-
-\* Agent workflows
-
-\* Tool-based AI processing
-
-
-
-\### Infrastructure
-
-
-
-\* Docker
-
-\* Docker Compose
-
-\* Redis
-
-\* Render
-
-
-
-\---
-
-
-
-\## 📂 Project Structure
-
-
+## Project Structure
 
 ```text
-
 cortex-ai/
-
 │
-
 ├── backend/
-
 │   ├── gateway/
-
 │   │   ├── controllers/
-
 │   │   ├── middlewares/
-
 │   │   └── utils/
-
 │   │
-
 │   ├── services/
-
 │   │   ├── agent/
-
 │   │   ├── auth/
-
 │   │   ├── billing/
-
 │   │   └── chat/
-
 │   │
-
 │   ├── shared/
-
 │   │   └── redis/
-
 │   │
-
 │   ├── docker-compose.yml
-
 │   └── ecosystem.config.cjs
-
 │
-
 └── frontend/
-
-&#x20;   ├── components/
-
-&#x20;   ├── features/
-
-&#x20;   ├── hooks/
-
-&#x20;   ├── pages/
-
-&#x20;   ├── redux/
-
-&#x20;   └── utils/
-
+    ├── components/
+    ├── features/
+    ├── hooks/
+    ├── pages/
+    ├── redux/
+    └── utils/
 ```
 
+---
 
+## How Cortex AI Works
 
-\---
+1. Users interact with the application through the React frontend.
+2. Frontend requests are sent to the centralized API Gateway.
+3. The API Gateway routes requests to the appropriate backend microservice.
+4. The Auth Service handles authentication-related operations.
+5. The Chat Service manages conversational interactions.
+6. When AI agent functionality is required, requests are handled by the Agent Service.
+7. The Agent Service executes the required graph-based AI workflows.
+8. Redis provides shared infrastructure for caching and service coordination.
+9. MongoDB Atlas stores application data.
+10. Responses are returned to the frontend through the API Gateway.
 
+---
 
+## Running Locally
 
-\## 🔄 How Cortex AI Works
-
-
-
-1\. The user interacts with the React frontend.
-
-2\. Requests are sent through the centralized API Gateway.
-
-3\. The gateway routes requests to the appropriate backend service.
-
-4\. Authentication, chat, billing, and agent functionality are handled independently.
-
-5\. AI requests are processed through the Agent Service.
-
-6\. The agent graph manages the required AI workflow.
-
-7\. Redis provides shared infrastructure for fast data access and service coordination.
-
-8\. The response is returned through the gateway to the frontend.
-
-
-
-\---
-
-
-
-\## 🚀 Running Locally
-
-
-
-\### 1. Clone the repository
-
-
+### 1. Clone the Repository
 
 ```bash
-
-git clone https://github.com/Anand17093/cortex-ai.git
-
+git clone https://github.com/sohail06015/cortex-ai.git
 cd cortex-ai
-
 ```
 
+### 2. Install Dependencies
 
-
-\### 2. Install dependencies
-
-
-
-Install dependencies for the frontend and backend services according to their respective `package.json` files.
-
-
-
-\### 3. Configure environment variables
-
-
-
-Create the required `.env` files for the frontend and backend services.
-
-
-
-> Never commit production secrets or API keys to the repository.
-
-
-
-\### 4. Start Redis
-
-
-
-If using Docker:
-
-
+Install the frontend dependencies:
 
 ```bash
-
-docker compose up
-
+cd frontend
+npm install
 ```
 
+Install the backend dependencies and dependencies for individual services according to their respective `package.json` files.
 
+### 3. Configure Environment Variables
 
-\### 5. Start the backend services
+Create the required `.env` files for the frontend, gateway, and backend services.
 
+Configure the necessary environment variables, including:
 
+- MongoDB Atlas connection strings
+- Redis connection URL
+- Firebase configuration
+- AI provider API keys
+- Service URLs
+- Billing configuration
 
-Start the gateway and required microservices.
+Never commit environment files containing credentials, API keys, or production secrets.
 
+### 4. Start Redis
 
-
-\### 6. Start the frontend
-
-
+If using Docker Compose:
 
 ```bash
+cd backend
+docker compose up -d
+```
 
+### 5. Start Backend Services
+
+Start the backend services independently:
+
+- Authentication Service
+- Chat Service
+- Agent Service
+- Billing Service
+- API Gateway
+
+Use the start scripts defined in each service's `package.json`.
+
+### 6. Start the Frontend
+
+```bash
+cd frontend
 npm run dev
-
 ```
 
+The frontend will be available at:
 
+```text
+http://localhost:5173
+```
 
-The application should then be available locally.
+---
 
+## Deployment
 
+Cortex AI is deployed on Render using independently deployed frontend and backend services.
 
-\---
+**Live Application:**
 
+https://cortex-ai-frontend-njaz.onrender.com/
 
+### Deployment Components
 
-\## 🌐 Deployment
+| Service | Deployment |
+|---|---|
+| Frontend | Render Static Site |
+| API Gateway | Render Web Service |
+| Auth Service | Render Web Service |
+| Chat Service | Render Web Service |
+| Agent Service | Render Web Service |
+| Billing Service | Render Web Service |
+| Database | MongoDB Atlas |
+| Shared Infrastructure | Redis |
 
+Each backend service is independently deployed and configured through environment variables.
 
+---
 
-The current frontend deployment is hosted on Render.
+## Why Cortex AI?
 
+Traditional AI applications often combine all backend functionality into a single server, making the application harder to maintain as it grows.
 
+Cortex AI follows a modular approach by separating important responsibilities into independent services.
 
-\*\*Live Application:\*\* https://cortex-frontend-xyeo.onrender.com
+This architecture provides:
 
+- Separation of concerns across backend services.
+- Independent service deployment.
+- Better maintainability and modularity.
+- Centralized API request routing.
+- Integration of conversational AI and agent-based workflows.
+- Flexibility to extend the platform with additional AI capabilities.
 
+---
 
-\---
+## Future Improvements
 
+- [ ] Automated unit and integration testing.
+- [ ] CI/CD pipeline integration.
+- [ ] API documentation using Swagger/OpenAPI.
+- [ ] Enhanced logging and observability.
+- [ ] Distributed rate limiting.
+- [ ] Additional AI model integrations.
+- [ ] Improved service-to-service authentication.
+- [ ] Production-grade monitoring.
+- [ ] Horizontal service scaling.
 
+---
 
-\## 🎯 Why Cortex AI?
+## Author
 
+**Sohail Ansari**
 
+Full-Stack Developer | Backend Development | AI Applications
 
-Most AI applications begin as a single server that sends a prompt to an LLM and returns the response.
+GitHub: https://github.com/sohail06015
 
+---
 
-
-Cortex AI is designed with a more modular backend architecture, separating concerns such as:
-
-
-
-\* Authentication
-
-\* Chat
-
-\* AI agent execution
-
-\* Billing
-
-\* API routing
-
-\* Shared infrastructure
-
-
-
-This structure provides a foundation for adding additional AI agents, tools, services, and integrations without tightly coupling the entire application.
-
-
-
-\---
-
-
-
-\## 🔮 Future Improvements
-
-
-
-\* \[ ] Automated unit and integration testing
-
-\* \[ ] CI/CD pipeline
-
-\* \[ ] API documentation with Swagger/OpenAPI
-
-\* \[ ] Enhanced observability and logging
-
-\* \[ ] Distributed rate limiting
-
-\* \[ ] Agent tool marketplace
-
-\* \[ ] More AI model integrations
-
-\* \[ ] Improved service-to-service authentication
-
-\* \[ ] Production-grade monitoring
-
-\* \[ ] Horizontal service scaling
-
-
-
-\---
-
-
-
-\## 👨‍💻 Author
-
-
-
-\*\*Arpit Anand\*\*
-
-
-
-Built as a full-stack exploration of AI agents, distributed backend architecture, and scalable web applications.
-
-
-
-\---
-
-
-
-⭐ If you find the project interesting, consider giving the repository a star.
-
-
-
+If you find this project interesting, consider giving the repository a star.
